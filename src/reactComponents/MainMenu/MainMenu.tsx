@@ -102,6 +102,7 @@ export default function MainMenu() {
                                         health: saveData.health,
                                         maxHealth: saveData.maxHealth,
                                         rerolls: saveData.rerolls ?? 0,
+                                        livesLostThisRun: saveData.livesLost ?? 0,
                                         waveNumber: 0,
                                         luck: 1,
                                         shops: saveData.shops,

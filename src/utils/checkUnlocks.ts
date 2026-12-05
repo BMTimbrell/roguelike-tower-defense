@@ -69,6 +69,27 @@ async function unlockHero(hero: HeroId) {
             icon: HEROES[hero].sprite
         }
     ]);
+
+    if (save.meta.unlockedHeroes.length >= 5) {
+        window.platform?.
+            unlockAchievement("GROWING_ROSTER")
+            .then(success => {
+                if (!success) {
+                    console.error("Failed to unlock Steam achievement");
+                }
+            });
+    }
+
+    if (save.meta.unlockedHeroes.length === 8) {
+        window.platform?.
+            unlockAchievement("THE_WHOLE_CREW")
+            .then(success => {
+                if (!success) {
+                    console.error("Failed to unlock Steam achievement");
+                }
+            });
+    }
+
 }
 
 export function getUnlockDescription(heroId: Exclude<HeroId, "archer" | "necromancer">, progress: MetaProgress) {
@@ -91,10 +112,10 @@ export function getUnlockDescription(heroId: Exclude<HeroId, "archer" | "necroma
             return `Poison ${Math.min(progress.enemiesPoisoned, unlock.amount)}/${unlock.amount} enemies`;
 
         case "complete_hard":
-            return "Beat both campaigns on hard difficulty";
+            return "Beat both campaigns on Hard difficulty";
 
         case "endless_level":
-            return `Reach wave ${unlock.amount} on endless mode`;    
+            return `Reach Wave ${unlock.amount} on Endless mode`;
 
         default: return null;
     }

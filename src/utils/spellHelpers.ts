@@ -79,7 +79,7 @@ export function castSpell(k: KAPLAYCtx, spell: Spell, opts?: { target?: Vec2; to
 
                 spellProgress();
 
-                const bubbleLoop = k.loop(0.15, () => {
+                const bubbleLoop = k.loop(0.2, () => {
                     spawnPoisonBubble(k, tower.pos.add(tower.footprint.w * TILE_SIZE / 2, tower.footprint.h * TILE_SIZE / 2));
                 });
 
@@ -584,7 +584,11 @@ export function generateRandomSpells(
     return [...selected].map(createSpell);
 }
 
-export function spawnPoisonCloud(k: KAPLAYCtx, opts: { damage: number; target: Vec2; }) {
+export function spawnPoisonCloud(
+    k: KAPLAYCtx,
+    particles: ReturnType<typeof createPoisonParticleManager>,
+    opts: { damage: number; target: Vec2 }
+) {
     const { damage, target } = opts;
     const duration = 3;
 
@@ -604,24 +608,21 @@ export function spawnPoisonCloud(k: KAPLAYCtx, opts: { damage: number; target: V
 
     const emitter = k.loop(interval, () => {
         const dist = Math.sqrt(k.rand()) * radius;
-        const angle = k.rand(0, 360);
+        const angle = k.rand(0, Math.PI * 2);
 
         const offset = k.vec2(
             Math.cos(angle) * dist,
             Math.sin(angle) * dist,
         );
 
-        spawnCloudPuff(k, cloud.pos.add(offset));
+        const sizeMultiplier = radius / 55;
+        particles.spawnPuff(cloud.pos.add(offset), sizeMultiplier);
     });
 
     waitScaled(k, duration, () => emitter.cancel());
 
-    cloud.onUpdate(() => {
-        cloud.scale = k.vec2(1 + Math.sin(k.time() * 3) * 0.05);
-    });
-
     const bubbleLoop = k.loop(0.15, () => {
-        spawnPoisonBubble(k, cloud.pos);
+        particles.spawnBubble(cloud.pos);
     });
 
     waitScaled(k, duration, () => bubbleLoop.cancel());
@@ -629,6 +630,8 @@ export function spawnPoisonCloud(k: KAPLAYCtx, opts: { damage: number; target: V
     let tick = 0;
 
     cloud.onUpdate(() => {
+        cloud.scale = k.vec2(1 + Math.sin(k.time() * 3) * 0.05);
+
         const tickRate = 0.25;
 
         tick += k.dt() * store.get(gameStateAtom).timeScale;
@@ -637,8 +640,10 @@ export function spawnPoisonCloud(k: KAPLAYCtx, opts: { damage: number; target: V
             tick -= tickRate;
 
             const enemies = k.get("targetable") as EnemyGameObj[];
+            const radiusSquared = radius * radius;
+
             for (const enemy of enemies) {
-                if (enemy.pos.dist(target) <= radius) {
+                if (enemy.pos.sdist(target) <= radiusSquared) {
                     hurtEnemy(k, {
                         target: enemy,
                         damage,
@@ -652,30 +657,30 @@ export function spawnPoisonCloud(k: KAPLAYCtx, opts: { damage: number; target: V
 
 }
 
-function spawnCloudPuff(k: KAPLAYCtx, pos: Vec2) {
-    const puff = k.add([
-        k.circle(k.rand(8, 16)),
-        k.pos(pos),
-        k.color(70, 180, 70),
-        k.opacity(0.4),
-        k.scale(1),
-        k.anchor("center"),
-        k.lifespan(0.8),
-    ]);
+// function spawnCloudPuff(k: KAPLAYCtx, pos: Vec2) {
+//     const puff = k.add([
+//         k.circle(k.rand(8, 16)),
+//         k.pos(pos),
+//         k.color(70, 180, 70),
+//         k.opacity(0.4),
+//         k.scale(1),
+//         k.anchor("center"),
+//         k.lifespan(0.8),
+//     ]);
 
-    const start = puff.pos.clone();
+//     const start = puff.pos.clone();
 
-    k.tween(0, 1, 0.8, (t) => {
-        puff.scale = k.vec2(1 + t * 1.5);
-        puff.opacity = 0.4 * (1 - t);
-        puff.pos = start.add(
-            k.vec2(
-                k.rand(-5, 5) * t,
-                -15 * t,
-            )
-        );
-    });
-}
+//     k.tween(0, 1, 0.8, (t) => {
+//         puff.scale = k.vec2(1 + t * 1.5);
+//         puff.opacity = 0.4 * (1 - t);
+//         puff.pos = start.add(
+//             k.vec2(
+//                 k.rand(-5, 5) * t,
+//                 -15 * t,
+//             )
+//         );
+//     });
+// }
 
 function getAoeSpellDamage(base: number, wave: number) {
     let damage = base;
@@ -895,4 +900,146 @@ function spawnBurningGround(k: KAPLAYCtx, opts: { target: Vec2; range: number; d
         }
     });
 
+}
+
+type PooledParticle = {
+    obj: GameObj;
+    active: boolean;
+    elapsed: number;
+    duration: number;
+    start: Vec2;
+    driftX: number;
+    driftY: number;
+    baseOpacity: number;
+    endScale: number;
+    minRadius: number;
+    maxRadius: number;
+    jitterX: number;
+};
+
+export function createPoisonParticleManager(k: KAPLAYCtx) {
+    const puffPool: PooledParticle[] = [];
+    const bubblePool: PooledParticle[] = [];
+
+    // Create all particle objects once.
+    function createPool(
+        pool: PooledParticle[],
+        count: number,
+        minRadius: number,
+        maxRadius: number,
+        color: [number, number, number],
+    ) {
+        for (let i = 0; i < count; i++) {
+            const obj = k.add([
+                k.circle(k.rand(minRadius, maxRadius)),
+                k.pos(0, 0),
+                k.color(...color),
+                k.opacity(0),
+                k.scale(0),
+                k.anchor("center"),
+            ]);
+
+            pool.push({
+                obj,
+                active: false,
+                elapsed: 0,
+                duration: 0,
+                start: k.vec2(0, 0),
+                driftX: 0,
+                driftY: 0,
+                baseOpacity: 0,
+                endScale: 1,
+                minRadius,
+                maxRadius,
+                jitterX: 0
+            });
+        }
+    }
+
+    createPool(puffPool, 100, 8, 16, [70, 180, 70]);
+    createPool(bubblePool, 50, 2, 5, [120, 255, 120]);
+
+    // Get an unused particle. If the pool is full, skip the particle.
+    function acquire(pool: PooledParticle[]) {
+        return pool.find(particle => !particle.active);
+    }
+
+    function spawnPuff(pos: Vec2, sizeMultiplier: number) {
+        const particle = acquire(puffPool);
+        if (!particle) return;
+
+        particle.active = true;
+        particle.elapsed = 0;
+        particle.duration = 0.8;
+        particle.start = pos.clone();
+        particle.jitterX = 5
+        particle.driftY = -15;
+        particle.baseOpacity = 0.4;
+        particle.endScale = 2.5;
+
+        particle.obj.pos = pos;
+        particle.obj.scale = k.vec2(1);
+        particle.obj.opacity = 0.4;
+        particle.obj.radius = k.rand(particle.minRadius, particle.maxRadius) * sizeMultiplier;
+    }
+
+    function spawnBubble(pos: Vec2) {
+        const particle = acquire(bubblePool);
+        if (!particle) return;
+
+        const start = pos.add(
+            k.rand(k.vec2(-25, -10), k.vec2(25, 10))
+        );
+
+        particle.active = true;
+        particle.elapsed = 0;
+        particle.duration = 1;
+        particle.start = start;
+        particle.jitterX = 8;
+        particle.driftY = -25;
+        particle.baseOpacity = 0.6;
+        particle.endScale = 1.5;
+
+        particle.obj.pos = start;
+        particle.obj.scale = k.vec2(1);
+        particle.obj.opacity = 0.6;
+        particle.obj.radius = k.rand(particle.minRadius, particle.maxRadius);
+    }
+
+    // One update callback animates every particle.
+    k.onUpdate(() => {
+        const dt = k.dt() * store.get(gameStateAtom).timeScale;
+
+        for (const pool of [puffPool, bubblePool]) {
+            for (const particle of pool) {
+                if (!particle.active) continue;
+
+                particle.elapsed += dt;
+
+                const t = Math.min(1, particle.elapsed / particle.duration);
+
+                particle.obj.pos = particle.start.add(
+                    k.vec2(
+                        k.rand(-particle.jitterX, particle.jitterX) * t,
+                        particle.driftY * t,
+                    )
+                );
+
+                const scale = 1 + (particle.endScale - 1) * t;
+                particle.obj.scale = k.vec2(scale);
+                particle.obj.opacity = particle.baseOpacity * (1 - t);
+
+                if (t >= 1) {
+                    particle.active = false;
+                    particle.obj.opacity = 0;
+                    particle.obj.scale = k.vec2(0);
+                }
+            }
+        }
+    });
+
+    return {
+        spawnPuff,
+        spawnBubble,
+    };
 }

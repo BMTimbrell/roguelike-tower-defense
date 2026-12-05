@@ -49,7 +49,7 @@ const SOUND_VOLUMES: Record<string, number> = {
     "monster death4": 10,
     "totem magic": 2,
     "masochist death": 0.35,
-    "satan death": 3
+    "satan death": 6
 };
 
 export function playUISound(

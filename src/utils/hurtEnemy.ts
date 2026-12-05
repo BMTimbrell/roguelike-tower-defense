@@ -112,10 +112,14 @@ export default function hurtEnemy(k: KAPLAYCtx, opts: {
         !statusDamage &&
         !damageFromBuff
     ) {
-        spawnPoisonCloud(k, {
-            damage: Math.max(1, Math.round(effectiveDamage * 0.25)),
-            target: target.pos
-        });
+        const poisonParticles = store.get(gameStateAtom).poisonParticleManager;
+
+        if (poisonParticles) {
+            spawnPoisonCloud(k, poisonParticles, {
+                damage: Math.max(1, Math.round(effectiveDamage * 0.25)),
+                target: target.pos
+            });
+        }
     }
 
     if (!statusDamage) {

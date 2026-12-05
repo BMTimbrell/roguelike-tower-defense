@@ -38,7 +38,7 @@ export default function Rewards() {
         () => [...new Set(SKILLS.filter(s => rewards.skills.includes(s.id)))],
         [rewards.skills]
     );
-    console.log(hasUnlockedRerolls, gameState.rerolls);
+
     const rewardSkills = useMemo(() => {
         const normalSkills =
             generateRandomRewards(

@@ -27,6 +27,14 @@ export default function levelTransition(k: KAPLAYCtx) {
         const challenge = challengeManager.getChallenge();
         const reward = challenge?.completed ? challenge.def.reward : 0;
 
+        void window.platform?.
+            unlockAchievement("FIRST_VICTORY")
+            .then(success => {
+                if (!success) {
+                    console.error("Failed to unlock Steam achievement");
+                }
+            });
+
         store.set(gameStateAtom, prev => ({
             ...prev,
             scene: "levelTransition",
@@ -38,6 +46,16 @@ export default function levelTransition(k: KAPLAYCtx) {
             },
             selectedUpgrade: null
         }));
+
+        if (store.get(gameStateAtom).towerCoins >= 150) {
+            window.platform?.
+                unlockAchievement("HOARDER")
+                .then(success => {
+                    if (!success) {
+                        console.error("Failed to unlock Steam achievement");
+                    }
+                });
+        }
 
         store.set(challengesAtom, prev => ({
             ...prev,
@@ -66,6 +84,121 @@ export default function levelTransition(k: KAPLAYCtx) {
         if (store.get(gameStateAtom).level >= 6) {
             completeCampaign(store.get(gameStateAtom).world, store.get(gameStateAtom).difficulty);
 
+            // achievement stats for steamworks
+            const HERO_STATS = {
+                archer: "CAMPAIGN_ARCHER",
+                wizard: "CAMPAIGN_WIZARD",
+                knight: "CAMPAIGN_KNIGHT",
+                assassin: "CAMPAIGN_ASSASSIN",
+                merchant: "CAMPAIGN_MERCHANT",
+                witch: "CAMPAIGN_WITCH",
+                necromancer: "CAMPAIGN_NECROMANCER",
+                songstress: "CAMPAIGN_SONGSTRESS"
+            };
+
+            window.platform?.
+                setStat(HERO_STATS[hero.heroId], 1)
+                .then(async success => {
+                    if (!success) {
+                        console.error("Failed to set Steam stat");
+                    }
+
+                    const ids = [
+                        "CAMPAIGN_ARCHER",
+                        "CAMPAIGN_WIZARD",
+                        "CAMPAIGN_KNIGHT",
+                        "CAMPAIGN_ASSASSIN",
+                        "CAMPAIGN_MERCHANT",
+                        "CAMPAIGN_WITCH",
+                        "CAMPAIGN_NECROMANCER",
+                        "CAMPAIGN_SONGSTRESS"
+                    ];
+
+                    const campaignStats = await Promise.all(
+                        ids.map(id => window.platform!.getStat(id))
+                    );
+
+                    let heroesCompleted = 0;
+
+                    campaignStats.forEach(stat => {
+                        if (stat === 1) heroesCompleted++;
+                    })
+
+                    window.platform?.setStat("CAMPAIGN_ALL", heroesCompleted);
+                });
+
+            if (store.get(gameStateAtom).livesLostThisRun <= 0) {
+                window.platform?.
+                    unlockAchievement("PERFECT_CAMPAIGN")
+                    .then(success => {
+                        if (!success) {
+                            console.error("Failed to unlock Steam achievement");
+                        }
+                    });
+            } else if (store.get(gameStateAtom).livesLostThisRun >= 20) {
+                window.platform?.
+                    unlockAchievement("AGAINST_ALL_ODDS")
+                    .then(success => {
+                        if (!success) {
+                            console.error("Failed to unlock Steam achievement");
+                        }
+                    });
+            }
+
+            if (store.get(gameStateAtom).world === 1) {
+                void window.platform?.
+                    unlockAchievement("BAH_HUMBUG")
+                    .then(success => {
+                        if (!success) {
+                            console.error("Failed to unlock Steam achievement");
+                        }
+                    });
+
+                if (store.get(gameStateAtom).difficulty === "hard") {
+                    window.platform?.
+                        unlockAchievement("WINTER_HARDY")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                } else if (store.get(gameStateAtom).difficulty === "expert") {
+                    window.platform?.
+                        unlockAchievement("COLD_BLOODED")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                }
+            } else if (store.get(gameStateAtom).world === 2) {
+                void window.platform?.
+                    unlockAchievement("GO_TO_HELL")
+                    .then(success => {
+                        if (!success) {
+                            console.error("Failed to unlock Steam achievement");
+                        }
+                    });
+
+                if (store.get(gameStateAtom).difficulty === "hard") {
+                    window.platform?.
+                        unlockAchievement("TRIAL_BY_FIRE")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                } else if (store.get(gameStateAtom).difficulty === "expert") {
+                    window.platform?.
+                        unlockAchievement("INSANITY_INCARNATE")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                }
+            }
+
             k.wait(0.5, async () => {
                 k.add([
                     k.pos(k.getCamPos()),
@@ -79,7 +212,7 @@ export default function levelTransition(k: KAPLAYCtx) {
                     k.z(999999),
                 ]);
 
-                checkUnlocks(store.get(unlockProgressionAtom));
+                await checkUnlocks(store.get(unlockProgressionAtom));
 
                 await saveRun(undefined);
 

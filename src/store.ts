@@ -50,7 +50,10 @@ export const gameStateAtom = atom<GameState>({
     tileGrid: [],
     lostLifeThisWave: false,
     lostLifeThisLevel: false,
-    discountApplied: false
+    livesLostThisLevel: 0,
+    livesLostThisRun: 0,
+    discountApplied: false,
+    poisonParticleManager: null
 });
 
 export const chestAtom = atom({

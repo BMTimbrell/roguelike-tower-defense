@@ -53,6 +53,8 @@ export default function mainMenu(k: KAPLAYCtx) {
             },
             lostLifeThisWave: false,
             lostLifeThisLevel: false,
+            livesLostThisLevel: 0,
+            livesLostThisRun: 0
         }));
 
         store.set(gameSpeedUIAtom, prev => ({
@@ -124,6 +126,20 @@ export default function mainMenu(k: KAPLAYCtx) {
                 )
             )) {
                 tryShowTutorial("rerolls", saveData);
+            }
+
+            if ([1, 2].every(world =>
+                meta.completedCampaigns.some(
+                    campaign => campaign.world === world && campaign.difficulty === "expert"
+                )
+            )) {
+                window.platform?.
+                    unlockAchievement("BEYOND_INSANITY")
+                    .then(success => {
+                        if (!success) {
+                            console.error("Failed to unlock Steam achievement");
+                        }
+                    });
             }
         }
 
@@ -302,4 +318,8 @@ export default function mainMenu(k: KAPLAYCtx) {
             ]
         }));
     });
+}
+
+function createPoisonParticleManager(k: KAPLAYCtx<{}, string>): { spawnPuff: (pos: import("kaplay").Vec2) => void; spawnBubble: (pos: import("kaplay").Vec2) => void; } | null {
+    throw new Error("Function not implemented.");
 }

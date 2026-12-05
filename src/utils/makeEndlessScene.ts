@@ -9,7 +9,7 @@ import isButtonDown from "../utils/isButtonDown";
 import drawCards from "../utils/drawCards";
 import makeFloatingText from "../entities/FloatingText";
 import addTowers, { setTowerDiscount } from "../utils/addTowers";
-import { castSpell } from "../utils/spellHelpers";
+import { castSpell, createPoisonParticleManager } from "../utils/spellHelpers";
 import type { Card, MapChunk, ObeliskGameObj, Scene, TotemGameObj, TowerGameObj } from "../types";
 import makeTower, { addSelectTowerListener, confirmTowerPlacement } from "../entities/Tower";
 import { makeLavaManager } from "../utils/lavaHelpers";
@@ -272,6 +272,7 @@ export default function makeEndlessScene(k: KAPLAYCtx, scene: "endlessForest" | 
             gold,
             tileGrid,
             waveNumber,
+            poisonParticleManager: createPoisonParticleManager(k),
             selectedUI: null,
             bottomBarVisible: true,
             towerButtons: addTowers(k, towerButtons, tileGrid, pathTiles),

@@ -28,7 +28,7 @@ import {
 import makeEnemy from "./Enemy";
 import { revealChunk } from "../utils/generateFog";
 import { generateWaypoints } from "../utils/generateProceduralMap";
-import { store, gameStateAtom, mapAtom, rewardsAtom, rewardChoiceAtom, endlessMapStateAtom, unlockProgressionAtom } from "../store";
+import { store, gameStateAtom, mapAtom, rewardsAtom, rewardChoiceAtom, endlessMapStateAtom, unlockProgressionAtom, gameSpeedUIAtom } from "../store";
 import makeTower from "./Tower";
 import drawCards from "../utils/drawCards";
 import { playUISound } from "../utils/soundHelpers";
@@ -38,7 +38,8 @@ import updateSkills from "../utils/updateSkills";
 import addTowers, { setTowerDiscount } from "../utils/addTowers";
 import { setBlockedTiles } from "../utils/makePlacementOnGrid";
 import { saveRun } from "../platform/save";
-import { checkUnlocks } from "../utils/checkUnlocks";
+import { checkUnlocks, saveMetaProgress } from "../utils/checkUnlocks";
+import setGameSpeed from "../utils/setGameSpeed";
 
 type EndlessWaveSpawnerOptions = {
     chunks: MapChunk[];
@@ -76,6 +77,7 @@ export default function makeEndlessWaveSpawner(
     let waitingForNextWave = true;
     let scale = store.get(mapAtom).iconScale;
     let enemyDeadCheck = false;
+    let gameOverCheck = true;
 
     function buildQueue(wave: Wave) {
         const queue: {
@@ -164,11 +166,116 @@ export default function makeEndlessWaveSpawner(
         }
     ]);
 
-    spawner.onUpdate(() => {
+    spawner.onUpdate(async () => {
         scale = store.get(mapAtom).iconScale;
-        if (
-            store.get(gameStateAtom).gameOver
-        ) {
+        if (store.get(gameStateAtom).gameOver) {
+            if (gameOverCheck) {
+                gameOverCheck = false;
+
+                const gameOverText = k.add([
+                    k.pos(k.toScreen(k.getCamPos())),
+                    k.text("Game Over!", {
+                        size: 16 * store.get(mapAtom).iconScale,
+                        font: "free pixel"
+                    }),
+                    k.fixed(),
+                    k.color(
+                        ...([4, 5, 6].includes(store.get(gameStateAtom).level)
+                            ? ([255, 0, 0] as [number, number, number])
+                            : ([255, 255, 255] as [number, number, number]))
+                    ),
+                    {
+                        update() {
+                            setGameSpeed(k, 1);
+                            store.set(gameSpeedUIAtom, prev => ({
+                                ...prev,
+                                visible: false,
+                                activeIndex: 0
+                            }));
+
+                            gameOverText.timer -= k.dt();
+
+
+                            if (gameOverText.timer >= 0) gameOverText.scale = gameOverText.scale.add(k.vec2(k.dt() * 3));
+
+                            gameOverText.pos = k.toScreen(k.getCamPos());
+                        },
+                        timer: 1.5
+                    },
+                    k.anchor("center"),
+                    k.scale(store.get(mapAtom).fontScale),
+                    k.z(999999),
+                ]);
+
+                await saveRun(undefined);
+
+                await saveMetaProgress();
+
+                k.wait(0.5, () => {
+                    const buttonPos = gameOverText.pos.add(0, 110);
+
+                    const mainMenuButton = k.add([
+                        k.rect(100, 25, { radius: 2 }),
+                        k.pos(buttonPos),
+                        k.anchor("center"),
+                        k.area(),
+                        k.fixed(),
+                        k.scale(store.get(mapAtom).fontScale),
+                        k.color(85, 85, 85),
+                        {
+                            update() {
+                                mainMenuButton.pos = gameOverText.pos.add(0, 110);
+                            }
+                        },
+                        k.z(1000000000)
+                    ]);
+
+                    const outline = k.add([
+                        k.rect(100, 25, { radius: 2, fill: false }),
+                        k.pos(buttonPos),
+                        k.anchor("center"),
+                        k.fixed(),
+                        k.scale(store.get(mapAtom).fontScale),
+                        k.opacity(0.5),
+                        k.z(1000000001),
+                        {
+                            update() {
+                                outline.pos = gameOverText.pos.add(0, 110);
+                            }
+                        },
+                        k.outline(1, k.rgb(255, 255, 255))
+                    ]);
+
+                    const buttonText = k.add([
+                        k.text("Main Menu", { size: 16, font: "free pixel" }),
+                        k.pos(buttonPos.x, buttonPos.y),
+                        k.scale(store.get(mapAtom).fontScale),
+                        k.fixed(),
+                        {
+                            update() {
+                                buttonText.pos = gameOverText.pos.add(0, 110);
+                            }
+                        },
+                        k.anchor("center"),
+                        k.z(1000000001)
+                    ]);
+
+                    mainMenuButton.onHover(() => {
+                        k.setCursor("pointer");
+                        mainMenuButton.color = k.rgb(144, 144, 144); // brighter green
+                    });
+
+                    mainMenuButton.onHoverEnd(() => {
+                        k.setCursor("default");
+                        mainMenuButton.color = k.rgb(85, 85, 85); // original color
+                    });
+
+                    mainMenuButton.onClick(() => {
+                        k.go("mainMenu");
+                    });
+                });
+
+            }
             return;
         }
 
@@ -387,6 +494,36 @@ export default function makeEndlessWaveSpawner(
                 const waveNumber = store.get(gameStateAtom).waveNumber;
                 const endlessReward = getEndlessRewardType(waveNumber);
 
+                if (waveNumber === 16) {
+                    window.platform?.
+                        unlockAchievement("CARTOGRAPHER")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                }
+
+                if (waveNumber === 24) {
+                    window.platform?.
+                        unlockAchievement("SURVIVOR")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                }
+
+                if (waveNumber === 29) {
+                    window.platform?.
+                        unlockAchievement("ENDLESS_WARRIOR")
+                        .then(success => {
+                            if (!success) {
+                                console.error("Failed to unlock Steam achievement");
+                            }
+                        });
+                }
+
                 opts.onWaveEnd?.(waveNumber);
 
                 if (endlessReward.expand) {
@@ -424,6 +561,11 @@ export default function makeEndlessWaveSpawner(
                                 visible: true,
                                 rewardIndex: 0,
                                 addSkill: async (id) => {
+
+                                    store.set(rewardsAtom, prev => ({
+                                        ...prev,
+                                        visible: false
+                                    }));
 
                                     hero.skillIds.push(id)
                                     updateSkills(hero);
@@ -554,11 +696,6 @@ export default function makeEndlessWaveSpawner(
                                         }
                                     }
 
-                                    store.set(rewardsAtom, prev => ({
-                                        ...prev,
-                                        visible: false
-                                    }));
-
                                     await saveEndlessCheckpoint(k, seed, opts.onWaveSave);
                                 }
                             }));
@@ -588,6 +725,16 @@ export default function makeEndlessWaveSpawner(
 
                                 const towerDiscount = k.get("hero")[0]?.discount ?? 1;
                                 setTowerDiscount(towerDiscount);
+
+                                if (store.get(gameStateAtom).towerButtons.length >= 11) {
+                                    window.platform?.
+                                        unlockAchievement("TOWER_COLLECTOR")
+                                        .then(success => {
+                                            if (!success) {
+                                                console.error("Failed to unlock Steam achievement");
+                                            }
+                                        });
+                                }
 
                                 await saveEndlessCheckpoint(k, seed, opts.onWaveSave);
                             }

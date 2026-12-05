@@ -81,6 +81,7 @@ export type TutorialStep = {
     text: string;
     images?: string[];
 };
+
 export const TUTORIALS = {
     towerUpgrade: {
         steps: [
@@ -680,7 +681,7 @@ export const LEVEL_WAVES = {
         startDelay: 120,
         music: "forest boss",
         boss: {
-            id: "slimeKing",
+            id: "beeQueen",
             bossStops: [0, 1, 3, 5, 7, 9, 11, 17]
         },
         waves: [
@@ -1882,62 +1883,62 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 50
             },
-            {
-                spawns: [
-                    { id: "scorpian", count: 5, interval: 0.75 },
-                    { id: "camel", count: 2, interval: 1 }
-                ],
-                reward: 80
-            },
-            {
-                spawns: [
-                    { id: "orc", count: 3, interval: 2 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "scorpian", count: 3, interval: 1 },
-                    { id: "camel", count: 1, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "armouredOrc", count: 1, interval: 2 },
-                    { id: "orc", count: 2, interval: 1.5 },
-                    { id: "scorpian", count: 2, interval: 1 },
-                    { id: "giantScorpian", count: 1, interval: 1 },
-                    { id: "scorpian", count: 2, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "camel", count: 3, interval: 1 }
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "giantCamel", count: 1, interval: 2 },
-                    { id: "camel", count: 5, interval: 1.5 },
-                    { id: "giantScorpian", count: 1, interval: 1 },
-                    { id: "scorpian", count: 5, interval: 0.75 },
-                    { id: "armouredOrc", count: 3, interval: 2 },
-                    { id: "orc", count: 3, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 }
-                ],
-                reward: 280
-            },
-            {
-                spawns: [
-                    { id: "armouredSlime", count: 1, interval: 1.5 },
-                    { id: "spider", count: 2, interval: 1.5 },
-                    { id: "armouredOrc", count: 3, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "giantCamel", count: 1, interval: 2 },
-                    { id: "camel", count: 5, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "giantScorpian", count: 1, interval: 1 },
-                    { id: "scorpian", count: 5, interval: 0.5 },
-                    { id: "spider", count: 2, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "scorpian", count: 5, interval: 0.75 },
+            //         { id: "camel", count: 2, interval: 1 }
+            //     ],
+            //     reward: 80
+            // },
+            // {
+            //     spawns: [
+            //         { id: "orc", count: 3, interval: 2 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 3, interval: 1 },
+            //         { id: "camel", count: 1, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredOrc", count: 1, interval: 2 },
+            //         { id: "orc", count: 2, interval: 1.5 },
+            //         { id: "scorpian", count: 2, interval: 1 },
+            //         { id: "giantScorpian", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 2, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "camel", count: 3, interval: 1 }
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantCamel", count: 1, interval: 2 },
+            //         { id: "camel", count: 5, interval: 1.5 },
+            //         { id: "giantScorpian", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 5, interval: 0.75 },
+            //         { id: "armouredOrc", count: 3, interval: 2 },
+            //         { id: "orc", count: 3, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 280
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSlime", count: 1, interval: 1.5 },
+            //         { id: "spider", count: 2, interval: 1.5 },
+            //         { id: "armouredOrc", count: 3, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "giantCamel", count: 1, interval: 2 },
+            //         { id: "camel", count: 5, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "giantScorpian", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 5, interval: 0.5 },
+            //         { id: "spider", count: 2, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level1-2": {
@@ -1951,54 +1952,54 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 50
             },
-            {
-                spawns: [
-                    { id: "mummy", count: 1, interval: 1 },
-                    { id: "lizard", count: 5, interval: 0.75 }
-                ],
-                reward: 80
-            },
-            {
-                spawns: [
-                    { id: "mummy", count: 1, interval: 1.5 },
-                    { id: "skeleton", count: 2, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "lizard", count: 3, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "armouredSkeleton", count: 1, interval: 2 },
-                    { id: "skeleton", count: 2, interval: 1.5 },
-                    { id: "giantLizard", count: 1, interval: 2 },
-                    { id: "lizard", count: 2, interval: 1 },
-                    { id: "mummy", count: 1, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "mummy", count: 1, interval: 1 }
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "mummy", count: 3, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "giantLizard", count: 1, interval: 2 },
-                    { id: "lizard", count: 3, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 1.5 },
-                    { id: "skeleton", count: 3, interval: 1 },
-                    { id: "mummy", count: 1, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 }
-                ],
-                reward: 280
-            },
-            {
-                spawns: [
-                    { id: "giantMummy", count: 1, interval: 5 },
-                    { id: "mummy", count: 10, interval: 1.5 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "mummy", count: 1, interval: 1 },
+            //         { id: "lizard", count: 5, interval: 0.75 }
+            //     ],
+            //     reward: 80
+            // },
+            // {
+            //     spawns: [
+            //         { id: "mummy", count: 1, interval: 1.5 },
+            //         { id: "skeleton", count: 2, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "lizard", count: 3, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSkeleton", count: 1, interval: 2 },
+            //         { id: "skeleton", count: 2, interval: 1.5 },
+            //         { id: "giantLizard", count: 1, interval: 2 },
+            //         { id: "lizard", count: 2, interval: 1 },
+            //         { id: "mummy", count: 1, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "mummy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "mummy", count: 3, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "giantLizard", count: 1, interval: 2 },
+            //         { id: "lizard", count: 3, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 1.5 },
+            //         { id: "skeleton", count: 3, interval: 1 },
+            //         { id: "mummy", count: 1, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 280
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantMummy", count: 1, interval: 5 },
+            //         { id: "mummy", count: 10, interval: 1.5 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level2-1": {
@@ -2013,71 +2014,71 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 50
             },
-            {
-                spawns: [
-                    { id: "scorpian", count: 6, interval: 0.75 },
-                    { id: "camel", count: 3, interval: 1 }
-                ],
-                reward: 100
-            },
-            {
-                spawns: [
-                    { id: "armouredOrc", count: 1, interval: 2 },
-                    { id: "orc", count: 3, interval: 2 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "scorpian", count: 5, interval: 1 },
-                    { id: "camel", count: 5, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "rockGolem", count: 3, interval: 2 },
-                    { id: "giantScorpian", count: 1, interval: 1 },
-                    { id: "scorpian", count: 5, interval: 0.75 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "armouredOrc", count: 2, interval: 2 },
-                    { id: "orc", count: 3, interval: 2 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "camel", count: 3, interval: 1 }
-                ],
-                reward: 250
-            },
-            {
-                spawns: [
-                    { id: "armouredSlime", count: 1, interval: 1.5 },
-                    { id: "spider", count: 3, interval: 2 },
-                    { id: "giantCamel", count: 1, interval: 2 },
-                    { id: "camel", count: 5, interval: 1.5 },
-                    { id: "giantScorpian", count: 1, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "scorpian", count: 5, interval: 0.5 },
-                    { id: "fairy", count: 1, interval: 1 }
-                ],
-                reward: 300
-            },
-            {
-                spawns: [
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "rockGolem", count: 3, interval: 1.5 },
-                    { id: "redFairy", count: 1, interval: 1 },
-                    { id: "giantCamel", count: 1, interval: 2 },
-                    { id: "camel", count: 3, interval: 1.5 },
-                    { id: "armouredOrc", count: 5, interval: 1.5 },
-                    { id: "orc", count: 5, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1.5 },
-                    { id: "spider", count: 5, interval: 2 },
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "giantRockGolem", count: 1, interval: 3 },
-                    { id: "rockGolem", count: 11, interval: 1.5 },
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "scorpian", count: 6, interval: 0.75 },
+            //         { id: "camel", count: 3, interval: 1 }
+            //     ],
+            //     reward: 100
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredOrc", count: 1, interval: 2 },
+            //         { id: "orc", count: 3, interval: 2 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 5, interval: 1 },
+            //         { id: "camel", count: 5, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "rockGolem", count: 3, interval: 2 },
+            //         { id: "giantScorpian", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 5, interval: 0.75 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "armouredOrc", count: 2, interval: 2 },
+            //         { id: "orc", count: 3, interval: 2 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "camel", count: 3, interval: 1 }
+            //     ],
+            //     reward: 250
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSlime", count: 1, interval: 1.5 },
+            //         { id: "spider", count: 3, interval: 2 },
+            //         { id: "giantCamel", count: 1, interval: 2 },
+            //         { id: "camel", count: 5, interval: 1.5 },
+            //         { id: "giantScorpian", count: 1, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "scorpian", count: 5, interval: 0.5 },
+            //         { id: "fairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 300
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "rockGolem", count: 3, interval: 1.5 },
+            //         { id: "redFairy", count: 1, interval: 1 },
+            //         { id: "giantCamel", count: 1, interval: 2 },
+            //         { id: "camel", count: 3, interval: 1.5 },
+            //         { id: "armouredOrc", count: 5, interval: 1.5 },
+            //         { id: "orc", count: 5, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1.5 },
+            //         { id: "spider", count: 5, interval: 2 },
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantRockGolem", count: 1, interval: 3 },
+            //         { id: "rockGolem", count: 11, interval: 1.5 },
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level2-2": {
@@ -2092,91 +2093,91 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 50
             },
-            {
-                spawns: [
-                    { id: "lizard", count: 5, interval: 0.75 },
-                    { id: "mummy", count: 1, interval: 1 }
-                ],
-                reward: 100
-            },
-            {
-                spawns: [
-                    { id: "mummy", count: 2, interval: 1.5 },
-                    { id: "armouredSkeleton", count: 1, interval: 2 },
-                    { id: "skeleton", count: 3, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "lizard", count: 3, interval: 1 },
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "tortoise", count: 1, interval: 2 },
-                    { id: "giantLizard", count: 1, interval: 2 },
-                    { id: "lizard", count: 5, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "mummy", count: 2, interval: 1.5 },
-                    { id: "armouredSkeleton", count: 2, interval: 2 },
-                    { id: "skeleton", count: 3, interval: 1.5 }
-                ],
-                reward: 250
-            },
-            {
-                spawns: [
-                    { id: "mummy", count: 3, interval: 1.5 },
-                    { id: "ghost", count: 2, interval: 2 },
-                    { id: "tortoise", count: 1, interval: 2 },
-                    { id: "skeleton", count: 5, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "tortoise", count: 1, interval: 1.5 },
-                    { id: "giantLizard", count: 1, interval: 2 },
-                    { id: "tortoise", count: 2, interval: 1.5 },
-                    { id: "wolf", count: 1, interval: 1 },
-                    { id: "lizard", count: 5, interval: 0.5 },
-                    { id: "ghost", count: 3, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 }
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "giantMummy", count: 1, interval: 1.5 },
-                    { id: "mummy", count: 3, interval: 1.5 },
-                    { id: "ghost", count: 2, interval: 1.5 },
-                    { id: "redFairy", count: 1, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 2 },
-                    { id: "tortoise", count: 1, interval: 1.5 },
-                    { id: "skeleton", count: 5, interval: 1 },
-                    { id: "tortoise", count: 1, interval: 1.5 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "wolf", count: 1, interval: 1.5 },
-                    { id: "giantLizard", count: 1, interval: 1 },
-                    { id: "lizard", count: 5, interval: 1 },
-                    { id: "wolf", count: 1, interval: 1 }
-                ],
-                reward: 380
-            },
-            {
-                spawns: [
-                    { id: "giantTortoise", count: 1, interval: 3 },
-                    { id: "tortoise", count: 5, interval: 1.5 },
-                    { id: "redFairy", count: 1, interval: 1.5 },
-                    { id: "giantMummy", count: 1, interval: 2 },
-                    { id: "mummy", count: 4, interval: 2 },
-                    { id: "ghost", count: 2, interval: 2 },
-                    { id: "skeleton", count: 5, interval: 1 },
-                    { id: "fairy", count: 1, interval: 1 },
-                    { id: "wolf", count: 1, interval: 1 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "lizard", count: 5, interval: 0.75 },
+            //         { id: "mummy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 100
+            // },
+            // {
+            //     spawns: [
+            //         { id: "mummy", count: 2, interval: 1.5 },
+            //         { id: "armouredSkeleton", count: 1, interval: 2 },
+            //         { id: "skeleton", count: 3, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "lizard", count: 3, interval: 1 },
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "tortoise", count: 1, interval: 2 },
+            //         { id: "giantLizard", count: 1, interval: 2 },
+            //         { id: "lizard", count: 5, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "mummy", count: 2, interval: 1.5 },
+            //         { id: "armouredSkeleton", count: 2, interval: 2 },
+            //         { id: "skeleton", count: 3, interval: 1.5 }
+            //     ],
+            //     reward: 250
+            // },
+            // {
+            //     spawns: [
+            //         { id: "mummy", count: 3, interval: 1.5 },
+            //         { id: "ghost", count: 2, interval: 2 },
+            //         { id: "tortoise", count: 1, interval: 2 },
+            //         { id: "skeleton", count: 5, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "tortoise", count: 1, interval: 1.5 },
+            //         { id: "giantLizard", count: 1, interval: 2 },
+            //         { id: "tortoise", count: 2, interval: 1.5 },
+            //         { id: "wolf", count: 1, interval: 1 },
+            //         { id: "lizard", count: 5, interval: 0.5 },
+            //         { id: "ghost", count: 3, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantMummy", count: 1, interval: 1.5 },
+            //         { id: "mummy", count: 3, interval: 1.5 },
+            //         { id: "ghost", count: 2, interval: 1.5 },
+            //         { id: "redFairy", count: 1, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 2 },
+            //         { id: "tortoise", count: 1, interval: 1.5 },
+            //         { id: "skeleton", count: 5, interval: 1 },
+            //         { id: "tortoise", count: 1, interval: 1.5 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "wolf", count: 1, interval: 1.5 },
+            //         { id: "giantLizard", count: 1, interval: 1 },
+            //         { id: "lizard", count: 5, interval: 1 },
+            //         { id: "wolf", count: 1, interval: 1 }
+            //     ],
+            //     reward: 380
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantTortoise", count: 1, interval: 3 },
+            //         { id: "tortoise", count: 5, interval: 1.5 },
+            //         { id: "redFairy", count: 1, interval: 1.5 },
+            //         { id: "giantMummy", count: 1, interval: 2 },
+            //         { id: "mummy", count: 4, interval: 2 },
+            //         { id: "ghost", count: 2, interval: 2 },
+            //         { id: "skeleton", count: 5, interval: 1 },
+            //         { id: "fairy", count: 1, interval: 1 },
+            //         { id: "wolf", count: 1, interval: 1 }
+            //     ],
+            //     reward: 0
+            // }
         ],
     },
     "world2-level3-1": {
         startingGold: 150,
         startDelay: 120,
         boss: {
-            id: "rockTitan",
+            id: "plagueMummy",
             bossStops: [0, 1, 3, 5, 6, 7, 8, 15]
         },
         thirst: true,
@@ -2389,116 +2390,116 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 80
             },
-            {
-                spawns: [
-                    { id: "imp", count: 5, interval: 1 },
-                    { id: "orc", count: 2, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "demon", count: 1, interval: 1 },
-                    { id: "orc", count: 3, interval: 1.5 },
-                    { id: "imp", count: 5, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "demon", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "demon", count: 1, interval: 1 },
-                    { id: "armouredOrc", count: 1, interval: 2 },
-                    { id: "orc", count: 5, interval: 1.5 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1 },
-                    { id: "imp", count: 5, interval: 0.75 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "occultist", count: 3, interval: 1 },
-                    { id: "armouredOrc", count: 3, interval: 1 },
-                    { id: "orc", count: 3, interval: 1 },
-                    { id: "demon", count: 3, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1 },
-                    { id: "imp", count: 5, interval: 0.5 },
-                    { id: "spider", count: 5, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 400
-            },
-            {
-                spawns: [
-                    { id: "giantDemon", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "armouredDemon", count: 3, interval: 1.5 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "demon", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1 },
-                    { id: "imp", count: 5, interval: 0.5 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "spider", count: 5, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 440
-            },
-            {
-                spawns: [
-                    { id: "giantArmouredDemon", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "armouredDemon", count: 5, interval: 1 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "giantDemon", count: 1, interval: 1 },
-                    { id: "demon", count: 5, interval: 0.75 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "giantZombieFairy", count: 1, interval: 1 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 },
-                    { id: "occultist", count: 3, interval: 1.5 }
-                ],
-                reward: 520
-            },
-            {
-                spawns: [
-                    { id: "giantOccultist", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 3, interval: 1 },
-                    { id: "giantArmouredDemon", count: 1, interval: 1 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "armouredDemon", count: 5, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "giantDemon", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "demon", count: 3, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantHellWolf", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 2, interval: 1 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "imp", count: 5, interval: 1 },
+            //         { id: "orc", count: 2, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "demon", count: 1, interval: 1 },
+            //         { id: "orc", count: 3, interval: 1.5 },
+            //         { id: "imp", count: 5, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "demon", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "demon", count: 1, interval: 1 },
+            //         { id: "armouredOrc", count: 1, interval: 2 },
+            //         { id: "orc", count: 5, interval: 1.5 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1 },
+            //         { id: "imp", count: 5, interval: 0.75 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "occultist", count: 3, interval: 1 },
+            //         { id: "armouredOrc", count: 3, interval: 1 },
+            //         { id: "orc", count: 3, interval: 1 },
+            //         { id: "demon", count: 3, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1 },
+            //         { id: "imp", count: 5, interval: 0.5 },
+            //         { id: "spider", count: 5, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 400
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantDemon", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "armouredDemon", count: 3, interval: 1.5 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "demon", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1 },
+            //         { id: "imp", count: 5, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "spider", count: 5, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 440
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantArmouredDemon", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "armouredDemon", count: 5, interval: 1 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "giantDemon", count: 1, interval: 1 },
+            //         { id: "demon", count: 5, interval: 0.75 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "giantZombieFairy", count: 1, interval: 1 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 },
+            //         { id: "occultist", count: 3, interval: 1.5 }
+            //     ],
+            //     reward: 520
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantOccultist", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 3, interval: 1 },
+            //         { id: "giantArmouredDemon", count: 1, interval: 1 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "armouredDemon", count: 5, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "giantDemon", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "demon", count: 3, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantHellWolf", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 2, interval: 1 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level4-2": {
@@ -2514,126 +2515,126 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 80
             },
-            {
-                spawns: [
-                    { id: "skeleton", count: 3, interval: 1 },
-                    { id: "fireSlime", count: 5, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "masochist", count: 1, interval: 1 },
-                    { id: "armouredSkeleton", count: 1, interval: 1 },
-                    { id: "skeleton", count: 3, interval: 1 },
-                    { id: "fireSlime", count: 5, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "masochist", count: 3, interval: 1 },
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "masochist", count: 1, interval: 1 },
-                    { id: "ghost", count: 3, interval: 1 },
-                    { id: "armouredSkeleton", count: 3, interval: 1 },
-                    { id: "skeleton", count: 5, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 5, interval: 0.75 },
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "ghost", count: 3, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 5, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "vampire", count: 3, interval: 1 },
-                    { id: "giantSkeleton", count: 1, interval: 1 },
-                    { id: "skeleton", count: 5, interval: 0.5 },
-                    { id: "masochist", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 400
-            },
-            {
-                spawns: [
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "masochist", count: 3, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "masochist", count: 5, interval: 0.75 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "vampire", count: 1, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 1 },
-                    { id: "giantGhost", count: 1, interval: 1 },
-                    { id: "ghost", count: 3, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "vampire", count: 3, interval: 1 }
-                ],
-                reward: 450
-            },
-            {
-                spawns: [
-                    { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
-                    { id: "armouredSlime", count: 2, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 1 },
-                    { id: "vampire", count: 2, interval: 1 },
-                    { id: "masochist", count: 3, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 2, interval: 1 },
-                    { id: "armouredSlime", count: 3, interval: 1 },
-                    { id: "giantVampire", count: 1, interval: 1 },
-                    { id: "vampire", count: 5, interval: 1 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "masochist", count: 5, interval: 1 },
-                    { id: "giantZombieFairy", count: 1, interval: 1 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 },
-                    { id: "vampire", count: 3, interval: 1 }
-                ],
-                reward: 520
-            },
-            {
-                spawns: [
-                    { id: "giantVampire", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 5, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 0.5 },
-                    { id: "giantArmouredSlime", count: 1, interval: 1 },
-                    { id: "vampire", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantArmouredSkeleton", count: 1, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 3, interval: 1 },
-                    { id: "giantMasochist", count: 1, interval: 1.5 },
-                    { id: "masochist", count: 5, interval: 1 },
-                    { id: "giantZombieFairy", count: 1, interval: 1 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 },
-                    { id: "armouredSlime", count: 1, interval: 0.5 },
-                    { id: "giantGhost", count: 1, interval: 1 },
-                    { id: "ghost", count: 5, interval: 1 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "skeleton", count: 3, interval: 1 },
+            //         { id: "fireSlime", count: 5, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "masochist", count: 1, interval: 1 },
+            //         { id: "armouredSkeleton", count: 1, interval: 1 },
+            //         { id: "skeleton", count: 3, interval: 1 },
+            //         { id: "fireSlime", count: 5, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "masochist", count: 3, interval: 1 },
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "masochist", count: 1, interval: 1 },
+            //         { id: "ghost", count: 3, interval: 1 },
+            //         { id: "armouredSkeleton", count: 3, interval: 1 },
+            //         { id: "skeleton", count: 5, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 5, interval: 0.75 },
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "ghost", count: 3, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 5, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "vampire", count: 3, interval: 1 },
+            //         { id: "giantSkeleton", count: 1, interval: 1 },
+            //         { id: "skeleton", count: 5, interval: 0.5 },
+            //         { id: "masochist", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 400
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "masochist", count: 3, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "masochist", count: 5, interval: 0.75 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "vampire", count: 1, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 1 },
+            //         { id: "giantGhost", count: 1, interval: 1 },
+            //         { id: "ghost", count: 3, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "vampire", count: 3, interval: 1 }
+            //     ],
+            //     reward: 450
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
+            //         { id: "armouredSlime", count: 2, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 1 },
+            //         { id: "vampire", count: 2, interval: 1 },
+            //         { id: "masochist", count: 3, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 2, interval: 1 },
+            //         { id: "armouredSlime", count: 3, interval: 1 },
+            //         { id: "giantVampire", count: 1, interval: 1 },
+            //         { id: "vampire", count: 5, interval: 1 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "masochist", count: 5, interval: 1 },
+            //         { id: "giantZombieFairy", count: 1, interval: 1 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 },
+            //         { id: "vampire", count: 3, interval: 1 }
+            //     ],
+            //     reward: 520
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantVampire", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 5, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 0.5 },
+            //         { id: "giantArmouredSlime", count: 1, interval: 1 },
+            //         { id: "vampire", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantArmouredSkeleton", count: 1, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 3, interval: 1 },
+            //         { id: "giantMasochist", count: 1, interval: 1.5 },
+            //         { id: "masochist", count: 5, interval: 1 },
+            //         { id: "giantZombieFairy", count: 1, interval: 1 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 },
+            //         { id: "armouredSlime", count: 1, interval: 0.5 },
+            //         { id: "giantGhost", count: 1, interval: 1 },
+            //         { id: "ghost", count: 5, interval: 1 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level5-1": {
@@ -2647,122 +2648,122 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 80
             },
-            {
-                spawns: [
-                    { id: "orc", count: 2, interval: 1.5 },
-                    { id: "imp", count: 4, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "armouredOrc", count: 1, interval: 1.5 },
-                    { id: "orc", count: 5, interval: 1.5 }
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "demon", count: 1, interval: 2 },
-                    { id: "orc", count: 3, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "imp", count: 3, interval: 1 }
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "armouredOrc", count: 1, interval: 1 },
-                    { id: "orc", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "orc", count: 2, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "demon", count: 3, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "spider", count: 5, interval: 1 }
-                ],
-                reward: 400
-            },
-            {
-                spawns: [
-                    { id: "giantDemon", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "demon", count: 5, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "armouredDemon", count: 5, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "spider", count: 5, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 480
-            },
-            {
-                spawns: [
-                    { id: "giantOccultist", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 3, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantDemon", count: 1, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "demon", count: 5, interval: 0.75 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "armouredDemon", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 520
-            },
-            {
-                spawns: [
-                    { id: "giantArmouredDemon", count: 1, interval: 2 },
-                    { id: "armouredDemon", count: 2, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "armouredDemon", count: 3, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "imp", count: 3, interval: 0.5 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantOccultist", count: 1, interval: 2 },
-                    { id: "occultist", count: 2, interval: 1 },
-                    { id: "giantZombieFairy", count: 1, interval: 1.5 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 },
-                    { id: "giantHellWolf", count: 1, interval: 1.5 },
-                    { id: "occultist", count: 1, interval: 0.5 },
-                    { id: "hellWolf", count: 2, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 }
-                ],
-                reward: 550
-            },
-            {
-                spawns: [
-                    { id: "giantRedZombieFairy", count: 1, interval: 2 },
-                    { id: "redZombieFairy", count: 1, interval: 0.5 },
-                    { id: "occultist", count: 1, interval: 0.5 },
-                    { id: "redZombieFairy", count: 2, interval: 1 },
-                    { id: "occultist", count: 1, interval: 1 },
-                    { id: "giantHellWolf", count: 1, interval: 1 },
-                    { id: "hellWolf", count: 2, interval: 1 },
-                    { id: "giantOccultist", count: 1, interval: 1 },
-                    { id: "occultist", count: 3, interval: 1 },
-                    { id: "giantImp", count: 1, interval: 1.5 },
-                    { id: "giantSpider", count: 1, interval: 2 },
-                    { id: "hellWolf", count: 1, interval: 1 },
-                    { id: "occultist", count: 3, interval: 1 },
-                    { id: "armouredDemon", count: 5, interval: 1 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "orc", count: 2, interval: 1.5 },
+            //         { id: "imp", count: 4, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredOrc", count: 1, interval: 1.5 },
+            //         { id: "orc", count: 5, interval: 1.5 }
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "demon", count: 1, interval: 2 },
+            //         { id: "orc", count: 3, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "imp", count: 3, interval: 1 }
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredOrc", count: 1, interval: 1 },
+            //         { id: "orc", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "orc", count: 2, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "demon", count: 3, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "spider", count: 5, interval: 1 }
+            //     ],
+            //     reward: 400
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantDemon", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "demon", count: 5, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "armouredDemon", count: 5, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "spider", count: 5, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 480
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantOccultist", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 3, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantDemon", count: 1, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "demon", count: 5, interval: 0.75 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "armouredDemon", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 520
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantArmouredDemon", count: 1, interval: 2 },
+            //         { id: "armouredDemon", count: 2, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "armouredDemon", count: 3, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "imp", count: 3, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantOccultist", count: 1, interval: 2 },
+            //         { id: "occultist", count: 2, interval: 1 },
+            //         { id: "giantZombieFairy", count: 1, interval: 1.5 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 },
+            //         { id: "giantHellWolf", count: 1, interval: 1.5 },
+            //         { id: "occultist", count: 1, interval: 0.5 },
+            //         { id: "hellWolf", count: 2, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 }
+            //     ],
+            //     reward: 550
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantRedZombieFairy", count: 1, interval: 2 },
+            //         { id: "redZombieFairy", count: 1, interval: 0.5 },
+            //         { id: "occultist", count: 1, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 2, interval: 1 },
+            //         { id: "occultist", count: 1, interval: 1 },
+            //         { id: "giantHellWolf", count: 1, interval: 1 },
+            //         { id: "hellWolf", count: 2, interval: 1 },
+            //         { id: "giantOccultist", count: 1, interval: 1 },
+            //         { id: "occultist", count: 3, interval: 1 },
+            //         { id: "giantImp", count: 1, interval: 1.5 },
+            //         { id: "giantSpider", count: 1, interval: 2 },
+            //         { id: "hellWolf", count: 1, interval: 1 },
+            //         { id: "occultist", count: 3, interval: 1 },
+            //         { id: "armouredDemon", count: 5, interval: 1 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level5-2": {
@@ -2776,150 +2777,150 @@ export const LEVEL_WAVES = {
                 ],
                 reward: 80
             },
-            {
-                spawns: [
-                    { id: "fireSlime", count: 4, interval: 1 },
-                    { id: "skeleton", count: 3, interval: 1 }
-                ],
-                reward: 150
-            },
-            {
-                spawns: [
-                    { id: "masochist", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 3, interval: 1 },
-                    { id: "armouredSkeleton", count: 2, interval: 1.5 },
-                    { id: "skeleton", count: 2, interval: 1 }
-                ],
-                reward: 240
-            },
-            {
-                spawns: [
-                    { id: "masochist", count: 1, interval: 1 },
-                    { id: "skeleton", count: 3, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 3, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "masochist", count: 1, interval: 1 },
-                    { id: "vampire", count: 1, interval: 1 }
-                ],
-                reward: 320
-            },
-            {
-                spawns: [
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "masochist", count: 2, interval: 1 },
-                    { id: "vampire", count: 3, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1 },
-                    { id: "ghost", count: 3, interval: 1 },
-                    { id: "armouredSkeleton", count: 3, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1 },
-                    { id: "fireSlime", count: 4, interval: 0.5 },
-                    { id: "grimReaper", count: 2, interval: 1 },
-                    { id: "zombieFairy", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 1, interval: 1.5 },
-                    { id: "vampire", count: 3, interval: 1 },
-                    { id: "ghost", count: 2, interval: 1 }
-                ],
-                reward: 400
-            },
-            {
-                spawns: [
-                    { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
-                    { id: "armouredSkeleton", count: 10, interval: 0.5 },
-                    { id: "armouredSlime", count: 2, interval: 1 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "masochist", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "vampire", count: 3, interval: 1 },
-                    { id: "ghost", count: 5, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1.5 },
-                    { id: "fireSlime", count: 1, interval: 0.5 },
-                    { id: "armouredSlime", count: 1, interval: 0.5 },
-                    { id: "fireSlime", count: 2, interval: 0.5 },
-                    { id: "grimReaper", count: 3, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 3, interval: 1 },
-                    { id: "giantGhost", count: 1, interval: 1 },
-                    { id: "ghost", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 480
-            },
-            {
-                spawns: [
-                    { id: "grimReaper", count: 6, interval: 0.25 },
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "masochist", count: 5, interval: 0.5 },
-                    { id: "giantArmouredSlime", count: 1, interval: 2 },
-                    { id: "armouredSlime", count: 3, interval: 1 },
-                    { id: "armouredSkeleton", count: 5, interval: 1 },
-                    { id: "giantFireSlime", count: 1, interval: 1.5 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 2, interval: 0.5 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "masochist", count: 3, interval: 0.5 },
-                    { id: "armouredSlime", count: 3, interval: 1 },
-                    { id: "giantVampire", count: 1, interval: 2 },
-                    { id: "vampire", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "armouredSlime", count: 2, interval: 1 },
-                    { id: "ghost", count: 5, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 }
-                ],
-                reward: 500
-            },
-            {
-                spawns: [
-                    { id: "giantArmouredSlime", count: 1, interval: 2 },
-                    { id: "armouredSlime", count: 3, interval: 0.75 },
-                    { id: "giantZombieFairy", count: 1, interval: 2 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 },
-                    { id: "giantArmouredSkeleton", count: 1, interval: 1 },
-                    { id: "armouredSkeleton", count: 10, interval: 0.75 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "masochist", count: 5, interval: 0.5 },
-                    { id: "giantVampire", count: 1, interval: 1 },
-                    { id: "vampire", count: 5, interval: 0.75 },
-                    { id: "giantFireSlime", count: 1, interval: 1.5 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 0.5 },
-                    { id: "fireSlime", count: 3, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 1 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantGhost", count: 1, interval: 1.5 },
-                    { id: "ghost", count: 10, interval: 0.75 }
-                ],
-                reward: 560
-            },
-            {
-                spawns: [
-                    { id: "giantRedZombieFairy", count: 1, interval: 2 },
-                    { id: "redZombieFairy", count: 3, interval: 0.5 },
-                    { id: "giantVampire", count: 1, interval: 2 },
-                    { id: "vampire", count: 5, interval: 0.5 },
-                    { id: "giantArmouredSlime", count: 1, interval: 1.5 },
-                    { id: "armouredSlime", count: 5, interval: 0.5 },
-                    { id: "giantGhost", count: 1, interval: 1.5 },
-                    { id: "ghost", count: 5, interval: 0.75 },
-                    { id: "giantMasochist", count: 1, interval: 1 },
-                    { id: "grimReaper", count: 1, interval: 0.5 },
-                    { id: "masochist", count: 2, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 0.5 },
-                    { id: "masochist", count: 2, interval: 0.5 },
-                    { id: "grimReaper", count: 1, interval: 0.5 },
-                    { id: "masochist", count: 1, interval: 0.5 },
-                    { id: "redZombieFairy", count: 1, interval: 1 },
-                    { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
-                    { id: "armouredSkeleton", count: 8, interval: 0.5 },
-                    { id: "giantZombieFairy", count: 1, interval: 1.5 },
-                    { id: "zombieFairy", count: 3, interval: 0.5 }
-                ],
-                reward: 0
-            }
+            // {
+            //     spawns: [
+            //         { id: "fireSlime", count: 4, interval: 1 },
+            //         { id: "skeleton", count: 3, interval: 1 }
+            //     ],
+            //     reward: 150
+            // },
+            // {
+            //     spawns: [
+            //         { id: "masochist", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 3, interval: 1 },
+            //         { id: "armouredSkeleton", count: 2, interval: 1.5 },
+            //         { id: "skeleton", count: 2, interval: 1 }
+            //     ],
+            //     reward: 240
+            // },
+            // {
+            //     spawns: [
+            //         { id: "masochist", count: 1, interval: 1 },
+            //         { id: "skeleton", count: 3, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 3, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "masochist", count: 1, interval: 1 },
+            //         { id: "vampire", count: 1, interval: 1 }
+            //     ],
+            //     reward: 320
+            // },
+            // {
+            //     spawns: [
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "masochist", count: 2, interval: 1 },
+            //         { id: "vampire", count: 3, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1 },
+            //         { id: "ghost", count: 3, interval: 1 },
+            //         { id: "armouredSkeleton", count: 3, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1 },
+            //         { id: "fireSlime", count: 4, interval: 0.5 },
+            //         { id: "grimReaper", count: 2, interval: 1 },
+            //         { id: "zombieFairy", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 1, interval: 1.5 },
+            //         { id: "vampire", count: 3, interval: 1 },
+            //         { id: "ghost", count: 2, interval: 1 }
+            //     ],
+            //     reward: 400
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
+            //         { id: "armouredSkeleton", count: 10, interval: 0.5 },
+            //         { id: "armouredSlime", count: 2, interval: 1 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "masochist", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "vampire", count: 3, interval: 1 },
+            //         { id: "ghost", count: 5, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1.5 },
+            //         { id: "fireSlime", count: 1, interval: 0.5 },
+            //         { id: "armouredSlime", count: 1, interval: 0.5 },
+            //         { id: "fireSlime", count: 2, interval: 0.5 },
+            //         { id: "grimReaper", count: 3, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 3, interval: 1 },
+            //         { id: "giantGhost", count: 1, interval: 1 },
+            //         { id: "ghost", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 480
+            // },
+            // {
+            //     spawns: [
+            //         { id: "grimReaper", count: 6, interval: 0.25 },
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "masochist", count: 5, interval: 0.5 },
+            //         { id: "giantArmouredSlime", count: 1, interval: 2 },
+            //         { id: "armouredSlime", count: 3, interval: 1 },
+            //         { id: "armouredSkeleton", count: 5, interval: 1 },
+            //         { id: "giantFireSlime", count: 1, interval: 1.5 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 2, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "masochist", count: 3, interval: 0.5 },
+            //         { id: "armouredSlime", count: 3, interval: 1 },
+            //         { id: "giantVampire", count: 1, interval: 2 },
+            //         { id: "vampire", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "armouredSlime", count: 2, interval: 1 },
+            //         { id: "ghost", count: 5, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 }
+            //     ],
+            //     reward: 500
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantArmouredSlime", count: 1, interval: 2 },
+            //         { id: "armouredSlime", count: 3, interval: 0.75 },
+            //         { id: "giantZombieFairy", count: 1, interval: 2 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 },
+            //         { id: "giantArmouredSkeleton", count: 1, interval: 1 },
+            //         { id: "armouredSkeleton", count: 10, interval: 0.75 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "masochist", count: 5, interval: 0.5 },
+            //         { id: "giantVampire", count: 1, interval: 1 },
+            //         { id: "vampire", count: 5, interval: 0.75 },
+            //         { id: "giantFireSlime", count: 1, interval: 1.5 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 0.5 },
+            //         { id: "fireSlime", count: 3, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 1 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantGhost", count: 1, interval: 1.5 },
+            //         { id: "ghost", count: 10, interval: 0.75 }
+            //     ],
+            //     reward: 560
+            // },
+            // {
+            //     spawns: [
+            //         { id: "giantRedZombieFairy", count: 1, interval: 2 },
+            //         { id: "redZombieFairy", count: 3, interval: 0.5 },
+            //         { id: "giantVampire", count: 1, interval: 2 },
+            //         { id: "vampire", count: 5, interval: 0.5 },
+            //         { id: "giantArmouredSlime", count: 1, interval: 1.5 },
+            //         { id: "armouredSlime", count: 5, interval: 0.5 },
+            //         { id: "giantGhost", count: 1, interval: 1.5 },
+            //         { id: "ghost", count: 5, interval: 0.75 },
+            //         { id: "giantMasochist", count: 1, interval: 1 },
+            //         { id: "grimReaper", count: 1, interval: 0.5 },
+            //         { id: "masochist", count: 2, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 0.5 },
+            //         { id: "masochist", count: 2, interval: 0.5 },
+            //         { id: "grimReaper", count: 1, interval: 0.5 },
+            //         { id: "masochist", count: 1, interval: 0.5 },
+            //         { id: "redZombieFairy", count: 1, interval: 1 },
+            //         { id: "giantArmouredSkeleton", count: 1, interval: 1.5 },
+            //         { id: "armouredSkeleton", count: 8, interval: 0.5 },
+            //         { id: "giantZombieFairy", count: 1, interval: 1.5 },
+            //         { id: "zombieFairy", count: 3, interval: 0.5 }
+            //     ],
+            //     reward: 0
+            // }
         ]
     },
     "world2-level6-1": {
@@ -4067,7 +4068,7 @@ export const ENEMIES = {
     },
     rockTitan: {
         hp: 6000,
-        damage: 99,
+        damage: 50,
         goldDropped: 50,
         chestValue: 5,
         isBoss: true,
@@ -4133,7 +4134,7 @@ export const ENEMIES = {
     },
     plagueMummy: {
         hp: 6000,
-        damage: 99,
+        damage: 50,
         goldDropped: 50,
         chestValue: 5,
         isBoss: true,
@@ -5496,7 +5497,7 @@ export const TOWERS = {
         baseSprite: "shadow ball tower base",
         sprite: "shadow-ball-tower-sprite.png",
         description: "Shoots a dark, shadowy blob that deals splash damage and has a 50% chance to bounce between enemies",
-        cost: 400,
+        cost: 350,
         stats: {
             damage: 12,
             range: 5,
@@ -7953,6 +7954,7 @@ export const SKILLS = [
     {
         id: "merchant-haggle-plus",
         heroIds: ["merchant"],
+        requires: ["merchant-haggle"],
         name: "Haggle+",
         description: "Towers get a 20% discount while the merchant is on the field",
         apply(hero) {
@@ -8407,7 +8409,7 @@ export const HERO_UNLOCKS: Record<Exclude<HeroId, "archer">, Requirement> = {
     },
     necromancer: {
         type: "endless_level",
-        amount: 25
+        amount: 22
     }
 };
 

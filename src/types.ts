@@ -4,6 +4,7 @@ import type { Vec2, GameObj, KAPLAYCtx, HealthComp, SpriteComp, StateComp, Rotat
 import { frostAoeBurst } from "./utils/makeUnitCombat";
 import type { StatusEffectComp } from "./kaplayComponents/statusEffect";
 import type { ChallengeManager } from "./utils/challengeHelpers";
+import type { createPoisonParticleManager } from "./utils/spellHelpers";
 
 type LayerObj = {
     x: number;
@@ -667,6 +668,9 @@ export type GameState = {
     lostLifeThisLevel: boolean;
     discountApplied: boolean;
     rerolls?: number;
+    livesLostThisLevel: number;
+    livesLostThisRun: number;
+    poisonParticleManager: ReturnType<typeof createPoisonParticleManager> | null;
 };
 
 export type ShopChoiceButtons = {
@@ -1142,6 +1146,7 @@ export type CampaignRunSave = BaseRunSave & {
     wave: LevelId;
     pathTiles: PathTile[];
     world?: 1 | 2;
+    livesLost?: number;
 };
 
 export type RunSave =

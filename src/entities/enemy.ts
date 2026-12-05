@@ -645,8 +645,12 @@ export default function makeEnemy(
             "shield"
         ]);
 
+        console.log(enemy.shieldSprite)
+
         shield.onAnimEnd(anim => {
+            console.log(shield.hasAnim("animate"))
             if (anim === "appear" && shield.hasAnim("animate")) {
+                
                 shield.play("animate");
             }
         });
@@ -685,7 +689,7 @@ export default function makeEnemy(
         if (!enemy.shieldHp || enemy.shieldHp <= 0) {
             if (enemy.maxShieldHp) {
                 enemy.maxShieldHp *= 2;
-                if (enemy.checkpointDuration !== undefined)  {
+                if (enemy.checkpointDuration !== undefined) {
                     enemy.checkpointDuration = Math.max(2, enemy.checkpointDuration / 2);
                     enemy.checkpointTimer = enemy.checkpointDuration;
                 }
@@ -965,7 +969,8 @@ export default function makeEnemy(
                     health: prev.health - enemy.damage,
                     luck: prev.luck + (enemy.damage * 0.1),
                     lostLifeThisWave: true,
-                    lostLifeThisLevel: true
+                    lostLifeThisLevel: true,
+                    livesLostThisLevel: prev.livesLostThisLevel + enemy.damage
                 }));
 
                 if (store.get(gameStateAtom).health <= 0) {
@@ -1009,7 +1014,8 @@ export default function makeEnemy(
                     health: prev.health - enemy.damage,
                     luck: prev.luck + enemy.damage * 0.1,
                     lostLifeThisWave: true,
-                    lostLifeThisLevel: true
+                    lostLifeThisLevel: true,
+                    livesLostThisLevel: prev.livesLostThisLevel + enemy.damage
                 }));
 
                 if (store.get(gameStateAtom).health <= 0) {
@@ -1237,7 +1243,38 @@ export default function makeEnemy(
 
         if (enemy.isDying) return;
 
-        if (enemy.boss) bossKillProgress();
+        if (enemy.boss) {
+            bossKillProgress();
+
+            void window.platform?.
+                unlockAchievement("BOSS_KILLER")
+                .then(success => {
+                    if (!success) {
+                        console.error("Failed to unlock Steam achievement");
+                    }
+                });
+
+            const bossIds = ["satan", "evilSanta", "slimeKing", "beeQueen", "plagueMummy", "rockTitan"];
+
+            window.platform?.setBossKill(enemyId).then(async success => {
+                if (!success) {
+                    console.error("Failed to set Steam boss kill");
+                    return;
+                }
+
+                const bossStats = await Promise.all(
+                    bossIds.map(bossId => window.platform!.getBossKill(bossId))
+                );
+
+                let bossesDefeated = 0;
+
+                bossStats.forEach(stat => {
+                    if (stat === 1) bossesDefeated++;
+                })
+
+                window.platform?.setStat("BOSSES_DEFEATED", bossesDefeated);
+            });
+        }
 
         if (enemy.spawnPoisonMist) {
             poisonDeathEffect(k, enemy.pos);

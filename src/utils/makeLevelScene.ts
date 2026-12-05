@@ -17,7 +17,7 @@ import onAction from "./onAction";
 import setGameSpeed from "./setGameSpeed";
 import { playMusic, playSfx } from "./soundHelpers";
 import { getSave, saveRun } from "../platform/save";
-import { castSpell } from "./spellHelpers";
+import { castSpell, createPoisonParticleManager } from "./spellHelpers";
 import { freezeTile } from "./freezeTile";
 import { saveMetaProgress } from "./checkUnlocks";
 import statusEffect from "../kaplayComponents/statusEffect";
@@ -224,6 +224,18 @@ export default function makeLevelScene(k: KAPLAYCtx, sceneName: Scene) {
             }));
         }
 
+        if (store.get(gameStateAtom).towerButtons.length >= 11) {
+            window.platform?.
+                unlockAchievement("TOWER_COLLECTOR")
+                .then(success => {
+                    if (!success) {
+                        console.error("Failed to unlock Steam achievement");
+                    }
+                });
+        }
+
+        const livesLostThisRun = store.get(gameStateAtom).livesLostThisRun + store.get(gameStateAtom).livesLostThisLevel;
+
         const upgrades = drawCards(k, store.get(gameStateAtom).deck.cards, ROUND_DRAW_NUM);
         store.set(gameStateAtom, prev => ({
             ...prev,
@@ -231,10 +243,13 @@ export default function makeLevelScene(k: KAPLAYCtx, sceneName: Scene) {
             gold: LEVEL_WAVES[wave].startingGold,
             tileGrid,
             waveNumber: 1,
+            poisonParticleManager: createPoisonParticleManager(k),
             selectedUI: null,
             bottomBarVisible: true,
             lostLifeThisWave: false,
             lifeLostThisLevel: false,
+            livesLostThisRun,
+            livesLostThisLevel: 0,
             upgrades,
             luck: 1,
             deck: {
@@ -310,7 +325,8 @@ export default function makeLevelScene(k: KAPLAYCtx, sceneName: Scene) {
             tileGrid,
             wave,
             pathTiles,
-            rerolls: store.get(gameStateAtom).rerolls
+            rerolls: store.get(gameStateAtom).rerolls,
+            livesLost: livesLostThisRun
         });
 
         await saveMetaProgress();

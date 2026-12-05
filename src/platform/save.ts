@@ -5,25 +5,47 @@ import { isDesktop } from "./platform";
 
 export async function getSave(): Promise<SaveData | null> {
     let raw: string | null;
+
     if (isDesktop()) {
         raw = await window.platform?.loadGame() ?? null;
     } else {
         raw = localStorage.getItem("saveData");
     }
 
-    if (!raw) return null;
+    // Try the primary save first.
+    if (raw !== null) {
+        try {
+            return parseSave(raw);
+        } catch (error) {
+            console.error("Failed to load primary save:", error);
+        }
+    }
 
-    try {
-        const parsed: unknown = JSON.parse(raw);
+    // Primary save missing or corrupted: try the backup.
+    let backupRaw: string | null;
 
-        const save = migrate(parsed);
+    if (isDesktop()) {
+        backupRaw = await window.platform?.loadBackup() ?? null;
+    } else {
+        backupRaw = localStorage.getItem("saveData-backup");
+    }
 
-        if (isSaveData(save)) return save;
-        return null;
-    } catch (error) {
-        console.error("Failed to load save:", error);
+    if (backupRaw !== null) {
+        try {
+            console.warn("Recovering save from backup");
+            return parseSave(backupRaw);
+        } catch (error) {
+            console.error("Backup save is also invalid:", error);
+        }
+    }
+
+    // Neither file exists: genuinely new player.
+    if (raw === null && backupRaw === null) {
         return null;
     }
+
+    // At least one file existed, but neither was recoverable.
+    throw new Error("Unable to recover save data");
 }
 
 async function writeSave(data: SaveData) {
@@ -327,3 +349,14 @@ export const DEFAULT_SETTINGS = {
         muted: false
     }
 };
+
+function parseSave(raw: string): SaveData {
+    const parsed: unknown = JSON.parse(raw);
+    const save = migrate(parsed);
+
+    if (!isSaveData(save)) {
+        throw new Error("Invalid save data");
+    }
+
+    return save;
+}

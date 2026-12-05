@@ -1801,11 +1801,12 @@ export default function loadAssets(k: KAPLAYCtx) {
             appear: 0
         }
     });
-    k.loadSprite("bee shield", "sprites/bee-shield.png", {
-        sliceX: 1,
+    k.loadSprite("bee shield", "sprites/bee-shield-sheet.png", {
+        sliceX: 2,
         sliceY: 1,
         anims: {
-            appear: 0
+            appear: { from: 0, to: 0, loop: false },
+            animate: { from: 0, to: 1, loop: true, speed: 25 },
         }
     });
     k.loadSprite("rock shield", "sprites/rock-shield.png", {
