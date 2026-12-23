@@ -12,6 +12,7 @@ import reroll from "./reroll";
 import darkHarvestEffect from "../kaplayComponents/darkHarvestMark";
 import { freezeTile } from "./freezeTile";
 import { spellProgress } from "./checkUnlocks";
+import { rebuildLava } from "./lavaHelpers";
 
 export function castSpell(k: KAPLAYCtx, spell: Spell, opts?: { target?: Vec2; tower?: TowerGameObj }) {
 
@@ -139,6 +140,8 @@ export function castSpell(k: KAPLAYCtx, spell: Spell, opts?: { target?: Vec2; to
                 tower.stats.range += 2;
 
                 tower.temporaryRange = (tower.temporaryRange ?? 0) + 2;
+
+                if (tower.lavaTiles) rebuildLava(k, tower);
             });
 
             const moteLoop = k.loop(0.02, () => {
@@ -149,6 +152,7 @@ export function castSpell(k: KAPLAYCtx, spell: Spell, opts?: { target?: Vec2; to
                 affectedTowers.forEach(tower => {
                     tower.stats.range -= 2;
                     tower.temporaryRange = (tower.temporaryRange ?? 0) - 2;
+                    if (tower.lavaTiles) rebuildLava(k, tower);
                 });
                 k.get("light mote").forEach(mote => k.destroy(mote));
                 moteLoop.cancel();

@@ -5,6 +5,7 @@ import { updateSpeed } from "./Enemy";
 import { cachedSaveAtom, gameStateAtom, hoveredHellMapEntityAtom, store } from "../store";
 import { playSfx } from "../utils/soundHelpers";
 import { tryShowTutorial } from "../utils/tutorialHelpers";
+import { rebuildLava } from "../utils/lavaHelpers";
 
 export default function makeTotem(k: KAPLAYCtx, id: TotemId, pos: Vec2) {
     let requiredDamage = TOTEMS[id].requiredDamage * (store.get(gameStateAtom).difficulty === "hard" ? 1.25 : store.get(gameStateAtom).difficulty === "expert" ? 1.4 : 1);
@@ -275,6 +276,11 @@ function applyPlayerBlessing(totem: TotemGameObj) {
             if (tower.is("hero")) {
                 tower.permanentRangeBonus += buff.amount;
             }
+
+                if (tower.lavaTiles) {
+                    const k = store.get(gameStateAtom).context;
+                    if (k) rebuildLava(k, tower as TowerGameObj);
+                }
 
             return;
         }

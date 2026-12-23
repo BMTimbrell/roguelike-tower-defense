@@ -1801,7 +1801,7 @@ export default function loadAssets(k: KAPLAYCtx) {
             appear: 0
         }
     });
-    k.loadSprite("bee shield", "sprites/bee-shield-sheet.png", {
+    k.loadSprite("bee shield", "sprites/bee-shield.png", {
         sliceX: 2,
         sliceY: 1,
         anims: {

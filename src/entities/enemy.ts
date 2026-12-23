@@ -645,12 +645,9 @@ export default function makeEnemy(
             "shield"
         ]);
 
-        console.log(enemy.shieldSprite)
-
         shield.onAnimEnd(anim => {
             console.log(shield.hasAnim("animate"))
             if (anim === "appear" && shield.hasAnim("animate")) {
-                
                 shield.play("animate");
             }
         });

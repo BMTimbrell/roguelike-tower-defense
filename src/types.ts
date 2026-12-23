@@ -531,7 +531,7 @@ export type TowerButton = Pick<TowerDef, 'name' | 'cost' | 'stats' | 'element' |
     onClick: MouseEventHandler<HTMLButtonElement>;
 };
 
-export type TargetPriority = "Most Progress" | "Least Progress" | "Highest HP" | "Lowest HP" | "Closest" | "Furthest" | null | "Cactus" | "Obelisk";
+export type TargetPriority = "Most Progress" | "Least Progress" | "Highest HP" | "Lowest HP" | "Most Armour" | "Closest" | "Furthest" | null | "Cactus" | "Obelisk";
 
 export type SelectedUnitUI = {
     name: string;

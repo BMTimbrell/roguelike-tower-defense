@@ -77,6 +77,12 @@ export function selectTarget(
                 }
                 break;
 
+            case "Most Armour":
+                if (e.armour > best.armour) {
+                    best = e;
+                }
+                break;
+
             case "Closest":
                 if (dist < bestDist) {
                     best = e;
